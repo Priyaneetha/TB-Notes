@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";
-$dbname = "contact"; // Change if using a different DB name
-$username = "root"; // Default XAMPP username
-$password = ""; // Default XAMPP password is empty
+$host = getenv('DB_HOST') ?: "localhost";
+$dbname = getenv('DB_NAME') ?: 'contact';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';
 
 try {
     $pdo_contact = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
